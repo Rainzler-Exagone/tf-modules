@@ -7,3 +7,8 @@ output "files" {
   description = "Map of page name to rendered file path."
   value       = { for k, f in local_file.page : k => f.filename }
 }
+
+output "page_count" {
+  description = "Number of pages rendered."
+  value       = length(var.pages)
+}
